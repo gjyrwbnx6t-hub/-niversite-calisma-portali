@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çalışma Portalı | Ana Sayfa</title>
+    <style>
+        /* Genel Ayarlar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc; /* Açık krem/gri arka plan */
+            color: #334155; /* Koyu gri okunabilir metin */
+            line-height: 1.6;
+        }
+
+        /* Menü Çubuğu (Navbar) */
+        header {
+            background-color: #064e3b; /* Koyu Zümrüt Yeşili */
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #fcd34d; /* Altın Sarısı vurgu */
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #fcd34d;
+        }
+
+        /* Karşılama Alanı (Hero Section) */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 5%;
+            background-color: white;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            color: #064e3b;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image-placeholder {
+            flex: 1;
+            height: 300px;
+            background-color: #cbd5e1;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 1.2rem;
+            border: 2px dashed #94a3b8;
+        }
+
+        /* Ders Kategorileri (Grid Yapısı) */
+        .courses-section {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 3rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        /* YENİ EKLENEN: Linkleri kart formuna uyumlu hale getiren CSS */
+        .card-link {
+            text-decoration: none;
+            display: block; /* Kartın tamamını kaplaması için */
+            color: inherit; /* Altı çizili mavi link rengini engellemek için */
+        }
+
+        /* Kutu (Card) Tasarımı */
+        .card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border-top: 4px solid #064e3b;
+            height: 100%; /* Tüm kartların eşit boyda olması için */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #fcd34d;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        /* Responsive (Mobil Uyumluluk) */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 2rem;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: right;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">İlim Kapısı</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="#">Dersler</a></li>
+                <li><a href="#">Kaynaklar</a></li>
+                <li><a href="#">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Çalışma Portalımıza Hoş Geldiniz</h1>
+            <p>Üniversite derslerimizi düzenli takip etmek, kaynakları tek bir yerde toplamak ve Arapça pratiğimizi geliştirmek için oluşturduğumuz ortak çalışma alanımız.</p>
+        </div>
+        <div class="hero-image-placeholder">
+            [Buraya Ekip veya Üniversite Fotoğrafı Gelecek]
+        </div>
+    </section>
+
+    <section class="courses-section">
+        <h2 class="section-title">Ders Kategorileri</h2>
+        <div class="grid-container">
+            
+            <a href="hadis-dersleri.html" class="card-link">
+                <div class="card">
+                    <h3>Hadis Dersleri</h3>
+                    <p>Hadis metinleri, şerhler ve usul çalışmaları.</p>
+                </div>
+            </a>
+
+            <a href="fikih-dersleri.html" class="card-link">
+                <div class="card">
+                    <h3>Fıkıh Dersleri</h3>
+                    <p>Fıkıh usulü ve güncel fıkhi meseleler.</p>
+                </div>
+            </a>
+
+            <a href="tefsir-dersleri.html" class="card-link">
+                <div class="card">
+                    <h3>Tefsir Dersleri</h3>
+                    <p>Kur'an-ı Kerim tefsiri ve meali üzerine okumalar.</p>
+                </div>
+            </a>
+
+            <a href="genel-islami-dersler.html" class="card-link">
+                <div class="card">
+                    <h3>Genel İslami Dersler</h3>
+                    <p>Akaid, Kelam, Siyer ve İslam Tarihi.</p>
+                </div>
+            </a>
+
+            <a href="dil-dersleri.html" class="card-link">
+                <div class="card">
+                    <h3>Dil Dersleri</h3>
+                    <p>Arapça gramer (Nahiv/Sarf), kelime çalışmaları ve çeviri.</p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+</body>
+</html>

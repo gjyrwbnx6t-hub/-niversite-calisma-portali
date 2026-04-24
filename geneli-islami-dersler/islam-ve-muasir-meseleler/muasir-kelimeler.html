@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anahtar Kelimeler | İslam ve Muasır Meseleler</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f8fafc; color: #334155; display: flex; flex-direction: column; height: 100vh; }
+        
+        header { background-color: #064e3b; color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: white; text-decoration: none; font-weight: bold; font-size: 1.2rem; }
+        .back-btn { color: #fcd34d; font-size: 0.9rem; border: 1px solid #fcd34d; padding: 5px 15px; border-radius: 5px; transition: 0.3s; }
+        .back-btn:hover { background-color: #fcd34d; color: #064e3b; }
+
+        .app-container { display: flex; flex: 1; overflow: hidden; }
+
+        .sidebar { width: 320px; background-color: white; border-right: 1px solid #e2e8f0; overflow-y: auto; padding: 20px 0; }
+        .sidebar-title { padding: 0 20px 15px 20px; color: #064e3b; font-size: 1.2rem; border-bottom: 2px solid #f1f5f9; margin-bottom: 10px; }
+        
+        .ex-btn { 
+            width: 100%; 
+            padding: 15px 20px; 
+            cursor: pointer; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 4px;
+            background: #f8fafc; 
+            border: none;
+            border-bottom: 1px solid #e2e8f0; 
+            border-left: 4px solid transparent; 
+            text-align: left;
+            transition: 0.2s; 
+        }
+        .ex-btn:hover { background: #f1f5f9; border-left-color: #cbd5e1; }
+        .ex-btn.active-ex { background: #f0fdf4; border-left-color: #064e3b; } 
+        
+        .konu-title-ar { font-weight: 700; font-size: 1.15rem; color: #064e3b; }
+        .konu-title-tr { font-size: 0.85rem; color: #64748b; font-weight: 500; }
+
+        .main-content { flex: 1; padding: 30px; overflow-y: auto; background-color: #f8fafc; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="islam-ve-muasir-meseleler.html" class="back-btn">⬅ Geri Dön</a>
+        <span>İslam ve Muasır Meseleler | Kelime Çalışması</span>
+    </header>
+
+    <div class="app-container">
+        
+        <div class="sidebar">
+            <h2 class="sidebar-title">Üniteler</h2>
+
+            <button class="ex-btn" data-konu="Makasıdü'ş-Şeria">
+                <span class="konu-title-ar" dir="rtl">مقاصد الشريعة الإسلامية</span>
+                <span class="konu-title-tr">(Makasıdü'ş-Şeria / İslam Hukukunun Gayeleri)</span>
+            </button>
+
+            <button class="ex-btn" data-konu="İslam ve Çevre">
+                <span class="konu-title-ar" dir="rtl">الإسلام والبيئة</span>
+                <span class="konu-title-tr">(İslam ve Çevre)</span>
+            </button>
+
+            <button class="ex-btn" data-konu="İslam ve Gençlik">
+                <span class="konu-title-ar" dir="rtl">الإسلام وقضايا الشباب</span>
+                <span class="konu-title-tr">(İslam ve Gençlik Meseleleri)</span>
+            </button>
+
+            <button class="ex-btn" data-konu="İslam ve Aile">
+                <span class="konu-title-ar" dir="rtl">الإسلام وقضايا الأسرة</span>
+                <span class="konu-title-tr">(İslam ve Aile Meseleleri)</span>
+            </button>
+
+            <button class="ex-btn" data-konu="İslam ve Ekonomi">
+                <span class="konu-title-ar" dir="rtl">الإسلام وقضايا الاقتصاد</span>
+                <span class="konu-title-tr">(İslam ve Ekonomi Meseleleri)</span>
+            </button>
+
+            <button class="ex-btn" data-konu="İslam ve Siyaset">
+                <span class="konu-title-ar" dir="rtl">الإسلام والقضايا السياسية</span>
+                <span class="konu-title-tr">(İslam ve Siyasi Meseleler)</span>
+            </button>
+
+            <button class="ex-btn" data-konu="İslam ve Terör">
+                <span class="konu-title-ar" dir="rtl">الإسلام وقضايا الإرهاب</span>
+                <span class="konu-title-tr">(İslam ve Terör Meseleleri)</span>
+            </button>
+
+        </div>
+
+        <div class="main-content">
+            </div>
+
+    </div>
+
+    <script src="../../icerikler.js"></script>
+    <script src="../../script.js"></script>
+</body>
+</html>
