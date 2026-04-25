@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taharet ve Namaz Fıkhı | Çalışma Portalı</title>
+    <style>
+        /* Ana Renk Paleti ve Temel Ayarlar */
+        :root {
+            --primary-green: #064e3b;
+            --accent-gold: #fcd34d;
+            --text-dark: #1e293b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --gray-text: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Breadcrumb (Navigasyon Yolu) */
+        .breadcrumb {
+            padding: 1.5rem 5%;
+            background: #f1f5f9;
+            font-size: 0.95rem;
+            color: var(--gray-text);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Ders Başlığı Alanı */
+        .course-header {
+            background-color: var(--white);
+            padding: 3rem 5%;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-gold);
+        }
+
+        .course-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 5px;
+        }
+        
+        .course-header h2 {
+            font-size: 1.5rem;
+            color: var(--gray-text);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .course-header p {
+            color: var(--gray-text);
+            font-size: 1.1rem;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* Çalışma Modülleri Grid Yapısı */
+        .modules-section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        /* Modül Kartı Tasarımı */
+        .module-link {
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .module-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            border-color: var(--primary-green);
+            background-color: #f0fdf4; 
+        }
+
+        .module-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: #e2e8f0;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .module-card:hover .module-icon {
+            background: var(--accent-gold);
+        }
+
+        .module-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .module-card p {
+            color: var(--gray-text);
+            font-size: 1rem;
+        }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 768px) {
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            .course-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">İlim Kapısı</a>
+        <nav>
+            <a href="../index.html">Ana Sayfa</a>
+            <a href="../fikih-dersleri.html">Dersler</a>
+            <a href="#">Araçlar</a>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="../index.html">Ana Sayfa</a> &gt; 
+        <a href="../fikih-dersleri.html">Fıkıh Dersleri</a> &gt; 
+        Taharet ve Namaz Fıkhı
+    </div>
+
+    <section class="course-header">
+        <h1>Taharet ve Namaz Fıkhı</h1>
+        <h2 dir="rtl">فقه الطهارة والصلاة</h2>
+        <p>Bu çalışma alanında; abdest, gusül, teyemmüm gibi maddi ve hükmi temizlik bahisleri ile namazın farzları, vacipleri ve sünnetlerine dair özetlere, görsel şemalara, kelime alıştırmalarına ve ders dökümanlarına ulaşabilirsiniz.</p>
+    </section>
+
+    <section class="modules-section">
+        <div class="modules-grid">
+
+            <a href="taharet-namaz-ozetler.html" class="module-link">
+                <div class="module-card">
+                    <div class="module-icon">📝</div>
+                    <h3>Ders Özetleri</h3>
+                    <p>Sular bahisleri, necaset türleri, namazın şartları ve rükünleri ile ilgili haftalık okuma notları ve metin özetleri.</p>
+                </div>
+            </a>
+
+            <a href="taharet-namaz-semalar.html" class="module-link">
+                <div class="module-card">
+                    <div class="module-icon">🧠</div>
+                    <h3>Zihin Şemaları</h3>
+                    <p>Namazı bozan durumlar, sehiv secdesi kuralları ve temizlik hiyerarşisini gösteren kavramsal haritalar.</p>
+                </div>
+            </a>
+
+            <a href="taharet-namaz-kelimeler.html" class="module-link">
+                <div class="module-card">
+                    <div class="module-icon">🔤</div>
+                    <h3>Anahtar Kelimeler</h3>
+                    <p>Fıkhu't-Taharet ve's-Salat terminolojisi üzerine hazırladığımız interaktif Arapça-Türkçe kelime kartları.</p>
+                </div>
+            </a>
+
+            <a href="taharet-namaz-materyaller.html" class="module-link">
+                <div class="module-card">
+                    <div class="module-icon">📚</div>
+                    <h3>Ders Materyalleri</h3>
+                    <p>Klasik fıkıh kitaplarından (Kuduri, İhtiyar vb.) ilgili bablar, PDF dökümanlar ve harici akademik kaynaklar.</p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+</body>
+</html>
