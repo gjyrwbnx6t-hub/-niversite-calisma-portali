@@ -15,7 +15,7 @@
 
         .app-container { display: flex; flex: 1; overflow: hidden; }
 
-        .sidebar { width: 320px; background-color: white; border-right: 1px solid #e2e8f0; overflow-y: auto; padding: 20px 0; }
+        .sidebar { width: 320px; background-color: white; border-right: 1px solid #e2e8f0; overflow-y: auto; padding: 20px 0; transition: 0.3s; }
         .sidebar-title { padding: 0 20px 15px 20px; color: #064e3b; font-size: 1.2rem; border-bottom: 2px solid #f1f5f9; margin-bottom: 10px; }
         
         .ex-btn { 
@@ -38,7 +38,43 @@
         .konu-title-ar { font-weight: 700; font-size: 1.15rem; color: #064e3b; }
         .konu-title-tr { font-size: 0.85rem; color: #64748b; font-weight: 500; }
 
-        .main-content { flex: 1; padding: 30px; overflow-y: auto; background-color: #f8fafc; }
+        /* İçerik Sarıcı (Butonu ve İçeriği Tutar) */
+        .content-wrapper { flex: 1; display: flex; flex-direction: column; overflow: hidden; background-color: #f8fafc; position: relative; }
+        .main-content { flex: 1; padding: 30px; overflow-y: auto; }
+
+        /* Mobil Menü Butonu (Masaüstünde Gizli) */
+        .menu-toggle-btn {
+            display: none;
+            background-color: #064e3b;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 15px 15px 0 15px;
+            border-radius: 8px;
+            width: fit-content;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* MOBİL UYUMLULUK AYARLARI */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 12px; text-align: center; padding: 15px; }
+            header span { font-size: 0.95rem; }
+            
+            .app-container { flex-direction: column; }
+            
+            .sidebar { width: 100%; border-right: none; border-bottom: 2px solid #e2e8f0; max-height: 250px; }
+            
+            /* Mobilde menü gizlendiğinde çalışacak sınıf */
+            .sidebar.mobile-hidden { display: none; }
+            
+            /* Mobilde Butonu Göster */
+            .menu-toggle-btn { display: flex; align-items: center; gap: 8px; }
+            
+            .main-content { padding: 15px; }
+        }
     </style>
 </head>
 <body>
@@ -50,7 +86,7 @@
 
     <div class="app-container">
         
-        <div class="sidebar">
+        <div class="sidebar" id="sidebar">
             <h2 class="sidebar-title">Üniteler</h2>
 
             <button class="ex-btn" data-konu="Makasıdü'ş-Şeria">
@@ -87,15 +123,42 @@
                 <span class="konu-title-ar" dir="rtl">الإسلام وقضايا الإرهاب</span>
                 <span class="konu-title-tr">(İslam ve Terör Meseleleri)</span>
             </button>
-
         </div>
 
-        <div class="main-content">
-            </div>
+        <div class="content-wrapper">
+            <button id="menu-toggle-btn" class="menu-toggle-btn">
+                <span>☰</span> Üniteleri Göster
+            </button>
+            
+            <div class="main-content">
+                </div>
+        </div>
 
     </div>
 
     <script src="../../icerikler.js"></script>
     <script src="../../script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.getElementById('menu-toggle-btn');
+            const unitButtons = document.querySelectorAll('.ex-btn');
+
+            // Sol üstteki butona tıklandığında menüyü aç/kapat
+            toggleBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('mobile-hidden');
+            });
+
+            // Herhangi bir üniteye tıklandığında (sadece mobilde) menüyü gizle
+            unitButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        sidebar.classList.add('mobile-hidden');
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
